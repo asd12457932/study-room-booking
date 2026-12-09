@@ -10,11 +10,11 @@ export default function RoomList() {
 
   return (
     <div>
-      <h2 style={{ fontSize: 22, marginBottom: 6 }}>討論室列表</h2>
-      <div style={{ marginBottom: 18, fontSize: 13 }}>
-        日期 <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        <span style={{ marginLeft: 16 }}>人數</span>{' '}
-        <select value={people} onChange={(e) => setPeople(e.target.value)}>
+      <h2 style={{ fontFamily: "'LXGW WenKai TC', serif", fontSize: 34, margin: '0 0 4px', color: '#1c2430' }}>討論室列表</h2>
+      <div style={{ margin: '14px 0 24px', fontSize: 12, color: '#9aa3ad' }}>
+        日期 <input type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ border: 0, borderBottom: '1px solid #c3cad3', background: 'transparent' }} />
+        <span style={{ marginLeft: 18 }}>人數</span>{' '}
+        <select value={people} onChange={(e) => setPeople(e.target.value)} style={{ border: 0, borderBottom: '1px solid #c3cad3', background: 'transparent' }}>
           <option value="0">全部</option>
           <option value="4">4 人以上</option>
           <option value="6">6 人以上</option>
@@ -23,21 +23,22 @@ export default function RoomList() {
       </div>
 
       {list.map((room) => (
-        <div className="card" key={room.id}>
-          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <div>
-              <div style={{ fontSize: 18, fontWeight: 'bold' }}>
-                {room.name} <span style={{ color: '#bbb', fontSize: 12 }}>{room.id}</span>
+        <div className="spine-card" key={room.id}>
+          <div className="spine">{room.id}</div>
+          <div style={{ flex: 1, padding: '16px 20px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+              <div>
+                <div style={{ fontFamily: "'LXGW WenKai TC', serif", fontSize: 22, fontWeight: 700 }}>{room.name}</div>
+                <div style={{ color: '#b3bbc5', fontSize: 12, marginTop: 2 }}>
+                  {room.floor}・{room.capacity} 人・{room.equipment.join('、')}
+                </div>
               </div>
-              <div style={{ color: '#aaa', fontSize: 12, marginTop: 4 }}>
-                {room.floor}・{room.capacity} 人・{room.equipment.join('、')}
-              </div>
+              <button className="btn-view" onClick={() => go(`/room/${room.id}?date=${date}`)}>
+                查看
+              </button>
             </div>
-            <button className="btn-view" onClick={() => go(`/room/${room.id}?date=${date}`)}>
-              查看
-            </button>
+            <p style={{ color: '#a7b0ba', fontSize: 11, lineHeight: 1.5, margin: '10px 0 0' }}>規則：{room.rules}</p>
           </div>
-          <p style={{ color: '#999', fontSize: 12, lineHeight: 1.4 }}>規則：{room.rules}</p>
         </div>
       ))}
     </div>

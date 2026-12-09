@@ -21,10 +21,10 @@ export default function App() {
   return (
     <>
       <div className="header">
-        <b style={{ fontSize: 20 }}>LibRoom</b>
+        <a href="#/" className="logo">LibRoom</a>
         <div>
-          <a href="#/">討論室</a>
-          <a href="#/my">我的預約</a>
+          <a className="nav" href="#/">討論室</a>
+          <a className="nav" href="#/my">我的預約</a>
         </div>
       </div>
       <div className="page">{page}</div>
