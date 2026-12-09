@@ -39,7 +39,7 @@ export default function Rooms({ roomId, date: dateParam }: { roomId: string; dat
               <option value="8">8 人以上</option>
             </select>
           </label>
-          <p className="muted" style={{ margin: 0 }}>共 {list.length} 間符合條件</p>
+          <p className="muted filter-count">共 {list.length} 間符合條件</p>
         </div>
         <ul className="room-list">
           {list.map((r) => (

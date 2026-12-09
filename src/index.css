@@ -58,6 +58,7 @@ a { color: var(--color-primary); }
 .rooms { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr); gap: var(--space-5); align-items: start; }
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; margin-bottom: var(--space-4); }
 .filters label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--font-size-sm); font-weight: 600; }
+.filter-count { margin: 0; min-height: var(--touch-target); display: flex; align-items: center; }
 .room-list { display: flex; flex-direction: column; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
 .detail { padding: var(--space-5); position: sticky; top: var(--space-5); }
 .detail-label { font-size: var(--font-size-sm); color: var(--color-text-muted); margin: 0; }

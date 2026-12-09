@@ -14,7 +14,7 @@ export default function RoomIllustration({ room, index }: { room: Room; index: n
     return <rect key={`${y}-${i}`} x={x - 4} y={y} width="8" height="6" rx="2" fill="#3b4656" />
   }
   return (
-    <svg viewBox="0 0 160 120" role="img" aria-label={`${room.name} 示意圖`} style={{ display: 'block', width: '100%', height: '100%' }}>
+    <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`${room.name} 示意圖`} style={{ display: 'block', width: '100%', height: '100%' }}>
       <rect width="160" height="120" fill={wall} />
       <rect y="78" width="160" height="42" fill="#c9b79c" />
       <rect y="78" width="160" height="3" fill="#b39f82" />
