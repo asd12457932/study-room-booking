@@ -38,13 +38,13 @@ export default function Rooms({ roomId, date: dateParam }: { roomId: string; dat
                 <RoomIllustration room={r} index={rooms.indexOf(r)} />
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <b style={{ fontSize: 17 }}>{r.name}</b>
                   <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 4, background: left > 0 ? '#e6f6ec' : '#fdeaea', color: left > 0 ? '#3fa66a' : '#e05656' }}>
                     {left > 0 ? 'Available' : 'Fully Booked'}
                   </span>
                 </div>
-                <div style={{ color: '#b0b6c0', fontSize: 11, margin: '4px 0', display: 'flex', gap: 10 }}>
+                <div style={{ color: '#b0b6c0', fontSize: 11, margin: '4px 0', display: 'flex', gap: 10, alignItems: 'center' }}>
                   <span>{r.floor}</span><span>{r.capacity} 人</span><span>{r.equipment.join('、')}</span>
                 </div>
                 <p style={{ color: '#a9afb9', fontSize: 11, lineHeight: 1.45, margin: '4px 0 8px' }}>{r.rules}</p>
