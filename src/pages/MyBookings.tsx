@@ -1,30 +1,37 @@
 import { useState } from 'react'
-import { findRoom } from '../data/rooms.ts'
+import { findRoom, rooms } from '../data/rooms.ts'
 import { getBookings, removeBooking } from '../lib/store.ts'
+import RoomIllustration from '../components/RoomIllustration.tsx'
 
 export default function MyBookings() {
   const [list, setList] = useState(getBookings())
 
   return (
-    <div>
-      <h2 style={{ fontFamily: "'LXGW WenKai TC', serif", fontSize: 34, margin: '0 0 18px' }}>我的預約</h2>
-      {list.length === 0 && <p style={{ color: '#b3bbc5' }}>無資料</p>}
-      {list.map((b) => (
-        <div key={b.id} style={{ background: '#fff', padding: '12px 16px', marginBottom: 8, display: 'flex', justifyContent: 'space-between', borderLeft: '4px solid #6b4fb0' }}>
-          <div style={{ fontSize: 14 }}>
-            {findRoom(b.roomId)?.name}　<span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{b.date}　{b.slotId}</span>
+    <div className="card" style={{ padding: 18 }}>
+      {list.length === 0 && <p style={{ color: '#c2c7cf', fontSize: 13 }}>無資料</p>}
+      {list.map((b) => {
+        const room = findRoom(b.roomId)
+        return (
+          <div key={b.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 0', borderBottom: '1px solid #f0f2f5' }}>
+            <div style={{ width: 64, height: 48, borderRadius: 4, overflow: 'hidden' }}>
+              {room && <RoomIllustration room={room} index={rooms.indexOf(room)} />}
+            </div>
+            <div style={{ flex: 1, fontSize: 14 }}>
+              <b>{room?.name}</b>
+              <div style={{ fontSize: 11, color: '#b0b6c0' }}>{b.date}　{b.slotId}</div>
+            </div>
+            <span
+              onClick={() => {
+                removeBooking(b.id)
+                setList(getBookings())
+              }}
+              style={{ color: '#d0d4da', cursor: 'pointer', fontSize: 11 }}
+            >
+              ✕
+            </span>
           </div>
-          <span
-            onClick={() => {
-              removeBooking(b.id)
-              setList(getBookings())
-            }}
-            style={{ color: '#c8ced6', cursor: 'pointer', fontSize: 11 }}
-          >
-            ✕
-          </span>
-        </div>
-      ))}
+        )
+      })}
     </div>
   )
 }

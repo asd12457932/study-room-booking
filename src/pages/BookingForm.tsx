@@ -19,13 +19,13 @@ export default function BookingForm({ roomId, date, slotId }: { roomId: string; 
     go('/my')
   }
 
-  const label = { display: 'block', fontSize: 11, color: '#a7b0ba', marginTop: 16 }
-  const input = { width: 320, padding: '6px 2px', border: 0, borderBottom: '1px solid #c3cad3', background: 'transparent', fontSize: 14 }
+  const label = { display: 'block', fontSize: 11, color: '#b0b6c0', marginTop: 14 }
+  const input = { width: 340, padding: '8px 10px', border: '1px solid #e8ebf0', borderRadius: 6, fontSize: 13 }
 
   return (
-    <div style={{ background: '#f7f8fa', padding: '30px 36px', border: '1px solid #dde2e8' }}>
-      {error && <div style={{ color: '#d0453a', fontSize: 11, fontFamily: "'IBM Plex Mono', monospace" }}>{error}</div>}
-      <h2 style={{ fontFamily: "'LXGW WenKai TC', serif", fontSize: 28, margin: '6px 0 0' }}>填寫預約資料</h2>
+    <div className="card" style={{ padding: '24px 28px', width: 640 }}>
+      {error && <div style={{ color: '#e05656', fontSize: 11 }}>{error}</div>}
+      <div style={{ fontSize: 18, fontWeight: 800 }}>填寫預約資料</div>
 
       <label style={label}>姓名</label>
       <input style={input} value={name} onChange={(e) => setName(e.target.value)} />
@@ -37,15 +37,15 @@ export default function BookingForm({ roomId, date, slotId }: { roomId: string; 
       <input style={input} type="number" value={people} onChange={(e) => setPeople(e.target.value)} />
 
       <label style={label}>用途</label>
-      <textarea style={{ ...input, height: 56 }} value={purpose} onChange={(e) => setPurpose(e.target.value)} />
+      <textarea style={{ ...input, height: 60 }} value={purpose} onChange={(e) => setPurpose(e.target.value)} />
 
-      <div style={{ marginTop: 16, fontSize: 11, color: '#8a94a1' }}>
+      <div style={{ marginTop: 14, fontSize: 11, color: '#9aa1ad' }}>
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> 我同意使用規則
       </div>
 
       <button
         onClick={submit}
-        style={{ marginTop: 22, background: '#9aa3ad', color: '#fff', border: 0, borderRadius: 2, padding: '7px 16px', fontSize: 13 }}
+        style={{ marginTop: 20, background: '#a3a9b3', color: '#fff', border: 0, borderRadius: 3, padding: '7px 16px', fontSize: 12 }}
       >
         送出
       </button>
