@@ -1,3 +1,5 @@
+import { today } from '../lib/router.ts'
+
 export type Room = {
   id: string
   name: string
@@ -35,8 +37,10 @@ export function findSlot(id: string) {
   return slots.find((s) => s.id === id)
 }
 
-// 依日期與討論室產生固定的「已被別人預約」時段，讓每次打開看到的一樣
+// 依日期與討論室產生固定的「已被別人預約」時段，讓每次打開看到的一樣（約一半的時段已被預約）
+// 大討論室今天固定全部額滿
 export function bookedByOthers(roomId: string, date: string): string[] {
+  if (roomId === 'R302' && date === today()) return slots.map((s) => s.id)
   const seed = [...(roomId + date)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0)
-  return slots.filter((_, i) => (seed + i * 7) % 3 === 0).map((s) => s.id)
+  return slots.filter((_, i) => (seed * 31 + i * 17) % 7 < 4).map((s) => s.id)
 }

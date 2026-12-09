@@ -24,7 +24,11 @@ export default function BookingForm({ roomId, date, slotId }: { roomId: string; 
 
   return (
     <div className="card" style={{ padding: '24px 28px', width: 640 }}>
-      {error && <div style={{ color: '#e05656', fontSize: 11 }}>{error}</div>}
+      {error && (
+        <div style={{ background: '#fdeaea', color: '#c93c3c', fontSize: 13, fontWeight: 600, padding: '10px 14px', borderRadius: 6, marginBottom: 14 }}>
+          {error}
+        </div>
+      )}
       <div style={{ fontSize: 18, fontWeight: 800 }}>填寫預約資料</div>
 
       <label style={label}>姓名</label>
