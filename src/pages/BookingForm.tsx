@@ -1,0 +1,54 @@
+import { useState } from 'react'
+import { addBooking } from '../lib/store.ts'
+import { go } from '../lib/router.ts'
+
+export default function BookingForm({ roomId, date, slotId }: { roomId: string; date: string; slotId: string }) {
+  const [name, setName] = useState('')
+  const [studentId, setStudentId] = useState('')
+  const [people, setPeople] = useState('')
+  const [purpose, setPurpose] = useState('')
+  const [agree, setAgree] = useState(false)
+  const [error, setError] = useState('')
+
+  function submit() {
+    if (!/^[A-Za-z]\d{8}$/.test(studentId) || !name || !agree) {
+      setError('Error: invalid input (code 422)')
+      return
+    }
+    addBooking({ roomId, date, slotId, name, studentId, people: Number(people), purpose })
+    go('/my')
+  }
+
+  const label = { display: 'block', fontSize: 12, color: '#999', marginTop: 14 }
+  const input = { width: 300, padding: 6, border: '1px solid #ccc' }
+
+  return (
+    <div style={{ background: '#fafafa', padding: 30, border: '1px solid #e5e5e5' }}>
+      {error && <div style={{ color: '#d33', fontSize: 12 }}>{error}</div>}
+      <h2 style={{ fontSize: 20 }}>填寫預約資料</h2>
+
+      <label style={label}>姓名</label>
+      <input style={input} value={name} onChange={(e) => setName(e.target.value)} />
+
+      <label style={label}>學號</label>
+      <input style={input} placeholder="學號" value={studentId} onChange={(e) => setStudentId(e.target.value)} />
+
+      <label style={label}>人數</label>
+      <input style={input} type="number" value={people} onChange={(e) => setPeople(e.target.value)} />
+
+      <label style={label}>用途</label>
+      <textarea style={{ ...input, height: 60 }} value={purpose} onChange={(e) => setPurpose(e.target.value)} />
+
+      <div style={{ marginTop: 14, fontSize: 12 }}>
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> 我同意使用規則
+      </div>
+
+      <button
+        onClick={submit}
+        style={{ marginTop: 20, background: '#888', color: '#fff', border: 0, borderRadius: 2, padding: '8px 16px' }}
+      >
+        送出
+      </button>
+    </div>
+  )
+}
