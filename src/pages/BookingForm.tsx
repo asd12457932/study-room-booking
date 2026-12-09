@@ -55,8 +55,10 @@ export default function BookingForm({ roomId, date, slotId }: { roomId: string; 
       <h1 className="page-title">填寫預約資料</h1>
 
       <div className="summary" aria-label="預約內容">
-        <strong>{room.name}</strong>（{room.floor}，最多 {room.capacity} 人）<br />
-        {date}　{slot.start}–{slot.end}
+        <div>
+          <strong>{room.name}</strong>（{room.floor}，最多 {room.capacity} 人）<br />
+          <span className="summary-time">{date}　{slot.start}–{slot.end}</span>
+        </div>
       </div>
 
       <form onSubmit={submit} noValidate>

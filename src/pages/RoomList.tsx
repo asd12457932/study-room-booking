@@ -11,7 +11,8 @@ export default function RoomList() {
 
   return (
     <>
-      <h1 className="page-title">預約討論室</h1>
+      <p className="eyebrow">圖書館 2F–4F・5 間討論室</p>
+      <h1 className="page-title">找一間討論室</h1>
       <div className="filters">
         <label>
           使用日期

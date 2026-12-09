@@ -8,9 +8,14 @@ type Props = {
   onSelect: (slotId: string) => void
 }
 
+// 時段選擇：做成圖書館借書卡的格線，一列一個時段
 export default function SlotPicker({ taken, mine, selected, onSelect }: Props) {
   return (
-    <div className="slot-grid" role="radiogroup" aria-label="選擇時段">
+    <div className="due-card" role="radiogroup" aria-label="選擇時段">
+      <div className="due-card-head" aria-hidden="true">
+        <span>時段</span>
+        <span>狀態</span>
+      </div>
       {slots.map((s) => {
         const status = mine.includes(s.id) ? 'mine' : taken.includes(s.id) ? 'taken' : selected === s.id ? 'selected' : 'available'
         const disabled = status === 'taken' || status === 'mine'

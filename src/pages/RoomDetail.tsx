@@ -24,13 +24,14 @@ export default function RoomDetail({ roomId, date }: { roomId: string; date: str
   return (
     <div className="panel">
       <a href="#/" className="back-link">← 回到討論室列表</a>
+      <p className="eyebrow">{room.id}・{room.floor}</p>
       <h1 className="page-title">{room.name}</h1>
       <p className="muted">
-        {room.floor}・最多 {room.capacity} 人・{room.equipment.join('、')}
+        最多 {room.capacity} 人・{room.equipment.join('、')}
       </p>
 
-      <h2>{date} 可預約時段</h2>
-      <p className="muted">選一個綠色的時段，再按「下一步」。灰色虛線代表已被預約。</p>
+      <h2 className="section-title"><span className="mono">{date}</span> 的時段</h2>
+      <p className="muted">選一個「可預約」的時段，再按「下一步」。蓋了章的時段已經被預約。</p>
       <SlotPicker taken={taken} mine={mine} selected={selected} onSelect={setSelected} />
 
       <div className="actions">
