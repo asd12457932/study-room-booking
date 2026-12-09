@@ -1,0 +1,40 @@
+/* Design Tokens：所有顏色、字級、間距、圓角都從這裡來，不在元件裡寫死數值 */
+:root {
+  /* 顏色 */
+  --color-primary: #2b4a8b;
+  --color-primary-hover: #223b70;
+  --color-primary-soft: #e8eef9;
+  --color-danger: #c62828;
+  --color-danger-soft: #fdecea;
+  --color-success: #1b7f4b;
+  --color-success-soft: #e6f4ec;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d; /* 白底對比 ≥ 4.5:1 */
+  --color-border: #cbd2d9;
+  --color-surface: #ffffff;
+  --color-bg: #f5f7fa;
+  --color-disabled: #e4e7eb;
+
+  /* 字級 */
+  --font-family: system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', sans-serif;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+
+  /* 間距（4 的倍數） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 圓角與陰影 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.08);
+
+  /* 可點擊區域最小尺寸 */
+  --touch-target: 44px;
+}

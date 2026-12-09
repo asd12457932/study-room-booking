@@ -13,21 +13,25 @@ export default function App() {
   } else if (path.startsWith('/book/')) {
     page = <BookingForm roomId={path.split('/')[2]} date={params.get('date') ?? ''} slotId={params.get('slot') ?? ''} />
   } else if (path === '/my') {
-    page = <MyBookings />
+    page = <MyBookings newId={params.get('new') ?? ''} />
   } else {
     page = <RoomList />
   }
 
+  const isMy = path === '/my'
+
   return (
     <>
-      <div className="header">
-        <b style={{ fontSize: 20 }}>LibRoom</b>
-        <div>
-          <a href="#/">討論室</a>
-          <a href="#/my">我的預約</a>
+      <header className="header">
+        <div className="header-inner">
+          <a href="#/" className="header-logo">LibRoom</a>
+          <nav aria-label="主選單">
+            <a href="#/" aria-current={!isMy ? 'page' : undefined}>討論室</a>
+            <a href="#/my" aria-current={isMy ? 'page' : undefined}>我的預約</a>
+          </nav>
         </div>
-      </div>
-      <div className="page">{page}</div>
+      </header>
+      <main className="container">{page}</main>
     </>
   )
 }
