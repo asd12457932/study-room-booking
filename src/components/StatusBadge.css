@@ -1,0 +1,14 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-success { background: var(--color-success-soft); color: var(--color-success); }
+.status-danger { background: var(--color-danger-soft); color: var(--color-danger); }
+.status-neutral { background: var(--color-disabled); color: var(--color-text-muted); }
+.status-primary { background: var(--color-primary-soft); color: var(--color-primary); }

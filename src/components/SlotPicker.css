@@ -1,0 +1,28 @@
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: var(--space-2); }
+.slot {
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.slot-time { font-weight: 700; font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+.slot-status { font-size: var(--font-size-xs); font-weight: 600; }
+.slot-available .slot-status { color: var(--color-success); }
+.slot-available:hover { border-color: var(--color-primary); }
+.slot-selected { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.slot-taken {
+  cursor: not-allowed;
+  color: var(--color-text-muted);
+  background: repeating-linear-gradient(-45deg, var(--color-disabled) 0 6px, var(--color-surface) 6px 12px);
+}
+.slot-taken .slot-time { text-decoration: line-through; }
+.slot-mine { cursor: not-allowed; background: var(--color-primary-soft); border-color: var(--color-primary); }
+.slot-mine .slot-status { color: var(--color-primary); }

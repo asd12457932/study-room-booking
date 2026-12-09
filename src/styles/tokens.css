@@ -1,45 +1,44 @@
 /* Design Tokens：所有顏色、字級、間距、圓角都從這裡來，不在元件裡寫死數值 */
 :root {
-  /* 顏色：館藏紙灰、印章紫、書背黃 */
-  --color-paper: #e6ebf0;        /* 頁面底色 */
-  --color-surface: #ffffff;      /* 卡片 */
-  --color-ink: #1c2430;          /* 主要文字 */
-  --color-ink-muted: #4f5b69;    /* 次要文字，白底對比 ≥ 4.5:1 */
-  --color-rule: #c3cad3;         /* 分隔線、邊框 */
-  --color-stamp: #5b3fa0;        /* 品牌主色、主要按鈕、印章 */
-  --color-stamp-hover: #4a3285;
-  --color-stamp-soft: #ece7f7;
-  --color-spine: #f2c94c;        /* 書背標籤、已選擇 */
-  --color-spine-soft: #fbefc6;
-  --color-ok: #1d6b4f;           /* 可預約 */
-  --color-danger: #b3261e;
-  --color-danger-soft: #fbe9e7;
-  --color-disabled: #d9dee4;
+  /* 顏色 */
+  --color-primary: #1652a8;
+  --color-primary-hover: #10428a;
+  --color-primary-soft: #e8f0fb;
+  --color-bg: #eef1f6;
+  --color-surface: #ffffff;
+  --color-border: #e1e5eb;
+  --color-text: #1b2330;
+  --color-text-muted: #556070;   /* 白底對比 ≥ 4.5:1 */
+  --color-success: #17784a;
+  --color-success-soft: #e3f5ea;
+  --color-danger: #c22f2f;
+  --color-danger-soft: #fdecec;
+  --color-disabled: #e4e8ee;
 
   /* 字體 */
-  --font-display: 'LXGW WenKai TC', 'Noto Sans TC', serif;
-  --font-body: 'Noto Sans TC', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, sans-serif;
 
   /* 字級 */
+  --font-size-xs: 13px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
-  --font-size-lg: 22px;
-  --font-size-xl: 34px;
-  --font-size-2xl: 44px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
 
   /* 間距（4 的倍數） */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
-  --space-12: 48px;
 
-  /* 圓角、陰影、點擊尺寸 */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --shadow-card: 0 1px 0 #cfd6de, 0 6px 16px -10px rgb(28 36 48 / 0.25);
+  /* 圓角、陰影、尺寸 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --sidebar-width: 232px;
   --touch-target: 44px;
 }

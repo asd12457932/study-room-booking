@@ -1,4 +1,5 @@
 import Button from './Button.tsx'
+import './Toast.css'
 
 type Props = { message: string; actionLabel?: string; onAction?: () => void; onClose: () => void }
 
@@ -7,12 +8,10 @@ export default function Toast({ message, actionLabel, onAction, onClose }: Props
   return (
     <div className="toast" role="status">
       <span>{message}</span>
-      <div className="toast-actions">
-        {actionLabel && onAction && (
-          <Button variant="secondary" onClick={onAction}>{actionLabel}</Button>
-        )}
+      <span className="toast-actions">
+        {actionLabel && onAction && <Button variant="secondary" onClick={onAction}>{actionLabel}</Button>}
         <button type="button" className="toast-close" aria-label="關閉訊息" onClick={onClose}>✕</button>
-      </div>
+      </span>
     </div>
   )
 }

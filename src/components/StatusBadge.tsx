@@ -1,10 +1,8 @@
-import Stamp from './Stamp.tsx'
+import './StatusBadge.css'
 
-type Status = 'available' | 'taken' | 'mine' | 'selected'
+type Tone = 'success' | 'danger' | 'neutral' | 'primary'
 
-// 狀態一律「顏色＋文字」一起出現，不只靠顏色分辨；被預約的時段蓋上印章
-export default function StatusBadge({ status }: { status: Status }) {
-  if (status === 'taken') return <Stamp size="sm">已預約</Stamp>
-  if (status === 'mine') return <Stamp size="sm">我的預約</Stamp>
-  return <span className={`badge badge-${status}`}>{status === 'selected' ? '已選擇' : '可預約'}</span>
+// 狀態標籤：一律「顏色＋文字」，不只靠顏色分辨
+export default function StatusBadge({ tone, children }: { tone: Tone; children: React.ReactNode }) {
+  return <span className={`status status-${tone}`}>{children}</span>
 }

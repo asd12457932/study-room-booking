@@ -1,26 +1,36 @@
 import type { Room } from '../data/rooms.ts'
-import Button from './Button.tsx'
-import { go } from '../lib/router.ts'
+import { rooms } from '../data/rooms.ts'
+import Icon from './Icon.tsx'
+import RoomIllustration from './RoomIllustration.tsx'
+import StatusBadge from './StatusBadge.tsx'
+import './RoomCard.css'
 
-// 討論室卡片：左側書背標籤放房號，像在書架上找書
-export default function RoomCard({ room, date }: { room: Room; date: string }) {
+type Props = { room: Room; left: number; total: number; selected: boolean; onSelect: () => void }
+
+// 清單中的一間討論室：整張卡都可以點，選中的會有藍色外框
+export default function RoomCard({ room, left, total, selected, onSelect }: Props) {
   return (
-    <article className="room-card">
-      <div className="room-card-spine" aria-hidden="true">{room.id}</div>
-      <div className="room-card-body">
-        <h2 className="room-card-title">{room.name}</h2>
-        <p className="room-card-meta">
-          <span className="mono">{room.floor}</span>・最多 {room.capacity} 人
-        </p>
-        <ul className="tag-list" aria-label="設備">
-          {room.equipment.map((e) => (
-            <li key={e} className="tag">{e}</li>
-          ))}
-        </ul>
-        <Button variant="secondary" onClick={() => go(`/room/${room.id}?date=${date}`)}>
-          查看時段
-        </Button>
-      </div>
-    </article>
+    <li>
+      <button type="button" className={`room-card${selected ? ' is-selected' : ''}`} aria-pressed={selected} onClick={onSelect}>
+        <span className="room-card-photo">
+          <RoomIllustration room={room} index={rooms.indexOf(room)} />
+        </span>
+        <span className="room-card-body">
+          <span className="room-card-head">
+            <span className="room-card-title">{room.name}</span>
+            {left > 0 ? <StatusBadge tone="success">可預約</StatusBadge> : <StatusBadge tone="danger">今日已滿</StatusBadge>}
+          </span>
+          <span className="room-card-specs">
+            <span><Icon name="floor" size={15} />{room.floor}</span>
+            <span><Icon name="people" size={15} />最多 {room.capacity} 人</span>
+            <span><Icon name="screen" size={15} />{room.equipment.join('、')}</span>
+          </span>
+          <span className="room-card-desc">{room.desc}</span>
+          <span className="room-card-foot">
+            剩 <strong>{left}</strong> / {total} 個時段
+          </span>
+        </span>
+      </button>
+    </li>
   )
 }

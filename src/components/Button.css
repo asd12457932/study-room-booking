@@ -1,17 +1,17 @@
 .btn {
   min-height: var(--touch-target);
-  padding: 0 var(--space-6);
+  padding: 0 var(--space-5);
   border-radius: var(--radius-sm);
-  font-size: var(--font-size-md);
+  font: inherit;
+  font-size: var(--font-size-sm);
   font-weight: 700;
-  font-family: inherit;
   cursor: pointer;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
 }
-.btn-primary { background: var(--color-stamp); color: #fff; }
-.btn-primary:hover:not(:disabled) { background: var(--color-stamp-hover); }
-.btn-secondary { background: var(--color-surface); color: var(--color-stamp); border-color: var(--color-stamp); }
-.btn-secondary:hover:not(:disabled) { background: var(--color-stamp-soft); }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.btn-secondary { background: var(--color-surface); color: var(--color-primary); border-color: var(--color-primary); }
+.btn-secondary:hover:not(:disabled) { background: var(--color-primary-soft); }
 .btn-danger { background: var(--color-surface); color: var(--color-danger); border-color: var(--color-danger); }
 .btn-danger:hover:not(:disabled) { background: var(--color-danger-soft); }
-.btn:disabled { background: var(--color-disabled); color: var(--color-ink-muted); border-color: transparent; cursor: not-allowed; }
+.btn:disabled { background: var(--color-disabled); color: var(--color-text-muted); border-color: transparent; cursor: not-allowed; }

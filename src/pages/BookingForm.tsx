@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { findRoom, findSlot } from '../data/rooms.ts'
+import { findRoom, findSlot, rooms } from '../data/rooms.ts'
+import RoomIllustration from '../components/RoomIllustration.tsx'
 import { addBooking } from '../lib/store.ts'
 import { go } from '../lib/router.ts'
 import Button from '../components/Button.tsx'
@@ -50,18 +51,10 @@ export default function BookingForm({ roomId, date, slotId }: { roomId: string; 
   }
 
   return (
-    <div className="panel">
-      <a href={`#/room/${room.id}?date=${date}`} className="back-link">← 回上一步重新選時段</a>
-      <h1 className="page-title">填寫預約資料</h1>
-
-      <div className="summary" aria-label="預約內容">
-        <div>
-          <strong>{room.name}</strong>（{room.floor}，最多 {room.capacity} 人）<br />
-          <span className="summary-time">{date}　{slot.start}–{slot.end}</span>
-        </div>
-      </div>
-
-      <form onSubmit={submit} noValidate>
+    <div className="form-layout">
+      <form className="card form-card" onSubmit={submit} noValidate>
+        <a href={`#/room/${room.id}?date=${date}`} className="back-link">← 回上一步重新選時段</a>
+        <h2>預約人資料</h2>
         <Field id="name" label="姓名" error={errors.name}>
           <input id="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
@@ -80,7 +73,6 @@ export default function BookingForm({ roomId, date, slotId }: { roomId: string; 
             我已閱讀並同意使用規則（逾時 15 分鐘未報到會自動取消）
           </label>
         </Field>
-
         <div className="actions">
           <Button type="submit" loading={saving}>確認預約</Button>
           <Button type="button" variant="secondary" onClick={() => go(`/room/${room.id}?date=${date}`)}>
@@ -88,6 +80,22 @@ export default function BookingForm({ roomId, date, slotId }: { roomId: string; 
           </Button>
         </div>
       </form>
+
+      <aside className="card summary-card" aria-label="預約內容">
+        <div className="detail-photo">
+          <RoomIllustration room={room} index={rooms.indexOf(room)} />
+        </div>
+        <dl>
+          <dt>討論室</dt>
+          <dd>{room.name}（{room.floor}）</dd>
+          <dt>日期</dt>
+          <dd>{date}</dd>
+          <dt>時段</dt>
+          <dd>{slot.start}–{slot.end}</dd>
+          <dt>容納</dt>
+          <dd>最多 {room.capacity} 人</dd>
+        </dl>
+      </aside>
     </div>
   )
 }
